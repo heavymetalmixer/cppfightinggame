@@ -6,19 +6,21 @@
 namespace Collisions {
     // Create a new htibox, translated by the offset provided.
     CharacterData::Hitbox TranslateHitbox(CharacterData::Hitbox hitbox, math::IntVector2D offset) {
-        return CharacterData::Hitbox {  hitbox.top      + offset.y,
-                                        hitbox.left     + offset.x,
-                                        hitbox.bottom   + offset.y,
-                                        hitbox.right    + offset.x
+        return CharacterData::Hitbox {
+            hitbox.top      + offset.y,
+            hitbox.left     + offset.x,
+            hitbox.bottom   + offset.y,
+            hitbox.right    + offset.x
         };
     }
 
     // Check if 2 hitboxes overlap
     bool DoHitboxesOverlap(CharacterData::Hitbox a, CharacterData::Hitbox b) {
-        const bool IsNotOverlapping { (a.left > b.right)
-                                || (b.left > a.right)
-                                || (a.bottom > b.top)
-                                || (b.bottom > a.top)
+        const bool IsNotOverlapping {
+            (a.left > b.right) ||
+            (b.left > a.right) ||
+            (a.bottom > b.top) ||
+            (b.bottom > a.top)
         };
 
         return !IsNotOverlapping;

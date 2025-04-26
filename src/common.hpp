@@ -16,10 +16,10 @@ namespace common {
         for (std::size_t actionIndex { 0 }; actionIndex < action.VulnerableHitboxGroups.size(); actionIndex++) {
             CharacterData::HitboxGroup hitboxGroup { action.VulnerableHitboxGroups[actionIndex] };
 
-            for (std::size_t hitboxIndex { 0 }; hitboxIndex < hitboxGroup.Hitboxes.size(); hitboxIndex++) {
-                CharacterData::Hitbox hitbox { hitboxGroup.Hitboxes[hitboxIndex] };
+            if (hitboxGroup.IsActiveOnFrame(frame)) {
+                for (std::size_t hitboxIndex { 0 }; hitboxIndex < hitboxGroup.Hitboxes.size(); hitboxIndex++) {
+                    CharacterData::Hitbox hitbox { hitboxGroup.Hitboxes[hitboxIndex] };
 
-                if (hitboxGroup.IsActiveOnFrame(frame)) {
                     // Maybe it should only be "less than"
                     assert(poolIndex <= hitboxPool.size() && "The hitbox pool index is bigger than the size of the hitbox pool itself!");
 
@@ -30,10 +30,10 @@ namespace common {
 
                     // Translate the hitbox byt the character position
                     hitboxPool[poolIndex] = CharacterData::Hitbox {
-                        hitbox.top + position.y,
-                        hitbox.left + position.x,
-                        hitbox.bottom + position.y,
-                        hitbox.right + position.x
+                        hitbox.top      + position.y,
+                        hitbox.left     + position.x,
+                        hitbox.bottom   + position.y,
+                        hitbox.right    + position.x
                     };
 
                     poolIndex += 1;
