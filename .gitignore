@@ -1,7 +1,9 @@
-.vscode/
+.vscode/c_cpp_properties.json
 .vscode/launch.json
-.vscode/tasks.json
+.vscode/settings.json
 .libs/raylib/raylib_5.5/
+libs/hdsa/build/*
+build/*
 
 # Compiled static libraries
 *.lib

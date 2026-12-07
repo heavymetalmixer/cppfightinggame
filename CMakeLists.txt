@@ -1,31 +1,6 @@
 cmake_minimum_required(VERSION 3.27)
 
-# Select the C standard and compiler. This is crucial to compile Raylib
-set(CMAKE_C_STANDARD 17)
-set(CMAKE_C_STANDARD_REQUIRED True)
-set(CMAKE_C_COMPILER gcc) # gcc, clang or cl
-set(CMAKE_C_EXTENSIONS OFF)
-
-# set(CMAKE_C_FLAGS_DEBUG "-v -fdiagnostics-color=always -m64 -O0 -g3 -Wpedantic -fsanitize=undefined -fsanitize-trap=all -lpthread -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-# set(CMAKE_C_FLAGS_RELEASE "-v -fdiagnostics-color=always -m64 -O3 -g0 -Wpedantic -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-# set(CMAKE_C_FLAGS_RELWITHDEBINFO "-v -fdiagnostics-color=always -m64 -O2 -g3 -Wpedantic -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-# The option -DNDEBUG disables all runtime asserts, AKA C-asserts
-
-set(CMAKE_C_FLAGS_DEBUG "-fdiagnostics-color=always -m64 -O0 -g3 -Wpedantic -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-set(CMAKE_C_FLAGS_RELWITHDEBINFO "-fdiagnostics-color=always -m64 -O2 -g3 -Wpedantic -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-set(CMAKE_C_FLAGS_RELEASE "-fdiagnostics-color=always -m64 -DNDEBUG -O3 -g0 -Wpedantic -std=c${CMAKE_C_STANDARD}" CACHE STRING "" FORCE)
-
-# Select the C++ standard and compiler
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED True)
-set(CMAKE_CXX_COMPILER g++) # g++, clang++ or cl
-set(CMAKE_CXX_EXTENSIONS OFF)
-
-set(CMAKE_CXX_FLAGS_DEBUG "-v -fdiagnostics-color=always -m64 -O0 -g3 -Wpedantic -std=c++${CMAKE_CXX_STANDARD}" CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS_RELWITHDEBINFO "-v -fdiagnostics-color=always -m64 -O2 -g3 -Wpedantic -std=c++${CMAKE_CXX_STANDARD}" CACHE STRING "" FORCE)
-set(CMAKE_CXX_FLAGS_RELEASE "-v -fdiagnostics-color=always -m64 -DNDEBUG -O3 -g0 -Wpedantic -std=c++${CMAKE_CXX_STANDARD}" CACHE STRING "" FORCE)
-
-project(CppFightingGame VERSION 0.0.1 LANGUAGES CXX)
+project(CppFightingGame VERSION 0.0.1 LANGUAGES CXX C)
 
 # If the user doesn't provide a build type, choose Debug by default
 if (NOT CMAKE_BUILD_TYPE)
@@ -33,22 +8,84 @@ if (NOT CMAKE_BUILD_TYPE)
 endif()
 
 if(CMAKE_BUILD_TYPE)
-	message("\nUsing configuraton generation with the ${CMAKE_BUILD_TYPE} configuration type!\n")
-	set_property(CACHE CMAKE_BUILD_TYPE PROPERTY VALUE "${CMAKE_BUILD_TYPE}")
+    message("\nUsing configuraton generation with the ${CMAKE_BUILD_TYPE} configuration type!\n")
+    set_property(CACHE CMAKE_BUILD_TYPE PROPERTY VALUE "${CMAKE_BUILD_TYPE}")
 else()
-	message("Defaulting to Debug build.\n")
-	set_property(CACHE CMAKE_BUILD_TYPE PROPERTY VALUE "Debug")
+    message("Defaulting to Debug build.\n")
+    set_property(CACHE CMAKE_BUILD_TYPE PROPERTY VALUE "Debug")
 endif()
 
-# Adds the CMakeLists.txt of the Raylib submodule to compile it and link it
-# The first parameter is the path to the Raylib CMakeLists.txt folder
-# The second parameter is a relative path to compile Raylib, from the build folder in the main project
-# So for libs the compiled Raylib files will appear on build/libs/raylib
-add_subdirectory(libs/raylib libs)
+# The folder to look for the package must be specified in console with -DCMAKE_PREFIX_PATH=<path> without the brackets right after the "cmake" word.
+# It's recommended to use a path specific to the project where all dependencies are "installed" (in CMake terms).
+find_package(raylib 5.5 EXACT REQUIRED)
 
-option(BUILD_SHARED_LIBS "Enable compilation of shared/dynamic libraries" OFF)
+# Required to use all the FetchContent functions
+# include(FetchContent)
+
+# FetchContent_Declare(
+#     raylib
+#     GIT_REPOSITORY  https://github.com/raysan5/raylib.git
+#     GIT_TAG         c1ab645ca298a2801097931d1079b10ff7eb9df8
+# )
+
+# FetchContent_MakeAvailable(raylib)
+
+# option(BUILD_SHARED_LIBS "Enable compilation of shared/dynamic libraries" OFF)
 option(ENABLE_TESTING "Enable testing builds" OFF)
 
-add_executable(${PROJECT_NAME} "src/CppFightingGame.cpp")
-target_link_libraries(${PROJECT_NAME} PUBLIC raylib)
-set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_CURRENT_SOURCE_DIR})
+# Using the project's name as the executable target's name
+add_executable(${PROJECT_NAME} src/CppFightingGame.c)
+
+set_target_properties(${PROJECT_NAME}
+    PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG ${CMAKE_BINARY_DIR}/bin/debug/x64
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO ${CMAKE_BINARY_DIR}/bin/relwithdebinfo/x64
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE ${CMAKE_BINARY_DIR}/bin/release/x64
+    CMAKE_C_STANDARD 17
+    CMAKE_C_STANDARD_REQUIRED ON
+    CMAKE_C_COMPILER gcc # gcc, clang or cl
+    CMAKE_C_EXTENSIONS OFF
+    CMAKE_CXX_STANDARD 20
+    CMAKE_CXX_STANDARD_REQUIRED ON
+    CMAKE_CXX_COMPILER g++ # g++, clang++ or cl
+    CMAKE_CXX_EXTENSIONS OFF
+)
+
+get_target_property(FG_C_STANDARD ${PROJECT_NAME} CMAKE_C_STANDARD)
+get_target_property(FG_CXX_STANDARD ${PROJECT_NAME} CMAKE_CXX_STANDARD)
+
+if (${CMAKE_BUILD_TYPE} STREQUAL "Debug")
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -O0 -g3 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -pedantic-errors -Winline -std=c${FG_C_STANDARD}>
+        $<$<COMPILE_LANGUAGE:CXX>:-ftime-report -fdiagnostics-color=always -m64 -O0 -g3 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c++${FG_CXX_STANDARD}>
+    )
+elseif (${CMAKE_BUILD_TYPE} STREQUAL "RelWithDebInfo")
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -Wall -O1 -g3 -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c${FG_C_STANDARD}>
+        $<$<COMPILE_LANGUAGE:CXX>:-ftime-report -fdiagnostics-color=always -m64 -Wall -O1 -g3 -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c++${FG_CXX_STANDARD}>
+    )
+else ()
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -DHDSA_DISABLE_ASSERTS -O3 -g0 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c${FG_C_STANDARD}>
+        $<$<COMPILE_LANGUAGE:CXX>:-ftime-report -fdiagnostics-color=always -m64 -DHDSA_DISABLE_ASSERTS -O3 -g0 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c++${FG_CXX_STANDARD}>
+    )
+endif()
+
+# Directories to the C/C++ headers of the libraries
+target_include_directories(${PROJECT_NAME}
+    PRIVATE libs/installed/include
+    PRIVATE libs/hdsa/c/src
+)
+
+# Directories to the C/C++ libraries's binaries
+target_link_directories(${PROJECT_NAME}
+    PRIVATE libs/installed/lib
+    PRIVATE libs/hdsa/build/bin/${CMAKE_BUILD_TYPE}/x64
+)
+
+# The string after the library's name is its linker options/flags
+# The 2 linker options you see here are Windows-exclusive
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE raylib "-lgdi32 -lwinmm"
+    PRIVATE HDSAlib
+)
