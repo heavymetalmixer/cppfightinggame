@@ -3,7 +3,9 @@
 .vscode/settings.json
 .libs/raylib/raylib_5.5/
 libs/hdsa/*
+!libs/hdsa/NOTE.txt
 libs/installed/*
+!libs/installed/NOTE.txt
 build/*
 
 # Compiled static libraries

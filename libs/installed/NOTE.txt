@@ -1,0 +1,1 @@
+This folder is for libraries to installed their files according to CMake, with subfolders "include" and "lib".
