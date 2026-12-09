@@ -1,4 +1,4 @@
-#include "../libs/hdsa/src/c/hdsa.h"
+#include "hdsa.h"
 #include "raylib.h"
 
 int main(void)

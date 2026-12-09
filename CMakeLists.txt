@@ -18,6 +18,7 @@ endif()
 # The folder to look for the package must be specified in console with -DCMAKE_PREFIX_PATH=<path> without the brackets right after the "cmake" word.
 # It's recommended to use a path specific to the project where all dependencies are "installed" (in CMake terms).
 find_package(raylib 5.5 EXACT REQUIRED)
+find_package(hdsa REQUIRED)
 
 # Required to use all the FetchContent functions
 # include(FetchContent)
@@ -72,20 +73,14 @@ else ()
 endif()
 
 # Directories to the C/C++ headers of the libraries
-target_include_directories(${PROJECT_NAME}
-    PRIVATE libs/installed/include
-    PRIVATE libs/hdsa/c/src
-)
+target_include_directories(${PROJECT_NAME} PRIVATE libs/installed/include)
 
 # Directories to the C/C++ libraries's binaries
-target_link_directories(${PROJECT_NAME}
-    PRIVATE libs/installed/lib
-    PRIVATE libs/hdsa/build/bin/${CMAKE_BUILD_TYPE}/x64
-)
+target_link_directories(${PROJECT_NAME} PRIVATE libs/installed/lib)
 
 # The string after the library's name is its linker options/flags
 # The 2 linker options you see here are Windows-exclusive
 target_link_libraries(${PROJECT_NAME}
     PRIVATE raylib "-lgdi32 -lwinmm"
-    PRIVATE HDSAlib
+    PRIVATE hdsa
 )

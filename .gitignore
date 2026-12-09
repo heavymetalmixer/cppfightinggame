@@ -2,7 +2,8 @@
 .vscode/launch.json
 .vscode/settings.json
 .libs/raylib/raylib_5.5/
-libs/hdsa/build/*
+libs/hdsa/*
+libs/installed/*
 build/*
 
 # Compiled static libraries
@@ -12,6 +13,7 @@ build/*
 *.so
 *.lai
 *.dll
+*.dynlib
 
 # Executables
 *.exe
