@@ -32,3 +32,15 @@ Game Loop:
     store_game_state()
     visual_cammera_update()
     rendering()
+
+
+** Action State Machime Data **
+- Unique identifier (integer)
+- Asociated properties for each state (animation, hitboxes, sounds, hit properties, VFX)
+- Custom transtions (Conditions, Target States)
+
+
+** AcCtion State Machine Procesor **
+- Handle the state transtions.
+- Checks transition conditions of the current state and sets the next state.
+- Must handle state initialization when transitioning  and state tear down.

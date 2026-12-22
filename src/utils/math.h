@@ -9,6 +9,6 @@ typedef struct Int_Vector2D
     int32_t y;
 } Int_Vector2D;
 
-Int_Vector2D int_vector2d_add(Int_Vector2D* self, Int_Vector2D* other);
+Int_Vector2D int_vector2d_add(const Int_Vector2D* const self, const Int_Vector2D* const other);
 
 #endif // CPPFG_MATH_H

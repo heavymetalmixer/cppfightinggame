@@ -1,12 +1,22 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <stdbool.h>
 #include "hdsa.h"
 #include "raylib.h"
 #include "game_simulation.h"
+#include "action_states/standing_state.h"
 
-typedef struct Game_Object
+typedef struct Action_State_Funcs
 {
-    int32_t x;
-    int32_t y;
-} Game_Object;
+    void (*on_start)(void);
+    void (*on_update)(void);
+    void (*on_end)(void);
+} Action_State_Funcs;
+
+void test_on_start(void)
+{
+    printf("Calling test_on_start()\n");
+}
 
 int main(void)
 {
@@ -22,11 +32,14 @@ int main(void)
     SetTargetFPS(60);
 
     //Our game state
-    Game_State game_state = {0};
+    Game_State game_state = { 0 };
 
     // Initialize our game object
     game_state.entity_count = DEFAULT_ENTITY_COUNT;
     game_state.physics_components[0].position = (Int_Vector2D) { .x = 400, .y = 200 };
+
+    Action_State_Funcs test_funcs = { .on_start = &test_on_start };
+    test_funcs.on_start();
 
     while (!WindowShouldClose())
     {

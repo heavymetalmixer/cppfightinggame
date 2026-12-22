@@ -2,7 +2,7 @@
 
 
 // Handles moving all entities which have a physics component
-static void game_state_physics_system(Game_State* game_state)
+static void game_state_physics_system(Game_State* const game_state)
 {
     int32_t entity_index = 0;
 
@@ -18,7 +18,7 @@ static void game_state_physics_system(Game_State* game_state)
     }
 }
 
-void game_simulation_update_game(Game_State* game_state)
+void game_simulation_update_game(Game_State* const game_state)
 {
     game_state_physics_system(game_state);
     game_state->frame_count += 1;
