@@ -35,7 +35,10 @@ find_package(hdsa REQUIRED)
 option(ENABLE_TESTING "Enable testing builds" OFF)
 
 # Using the project's name as the executable target's name
-add_executable(${PROJECT_NAME} src/CppFightingGame.c)
+add_executable(${PROJECT_NAME}
+    src/utils/math.c
+    src/game_simulation.c
+    src/CppFightingGame.c)
 
 set_target_properties(${PROJECT_NAME}
     PROPERTIES

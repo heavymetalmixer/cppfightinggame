@@ -1,0 +1,34 @@
+* Principles *
+- No OOP.
+- Data oriented.
+- Not deep structures, not only data but also code ("flat").
+- Pipelining. Preparing data in stages.
+- Determinism.
+- Code isolation for simulation.
+- Split the pipeline into "systems".
+- Handles over pointers.
+- Store data in "components".
+
+
+* Code Structure *
+
+Platform Initialization()
+Game Loop:
+    input_handling()
+    network_update()
+    game_simulation()
+    {
+        command_buffer_update()         // Generate the "command" which drives character state.
+        action_state_machine_update()   // Update what "move" the character is currently in.
+        animation_system_update()
+        character_physics_update()      // Handle position/velocity/accelartion changes.
+        game_cammera_update()
+        character_push_collision()
+        wall_update()
+        wall_collision_handling()
+        character_attack_collision()    // Processing colliosions between attack and vulnerable htiboxes.
+        reaction_system_update()        // Transitions characters into reaction states.
+    }
+    store_game_state()
+    visual_cammera_update()
+    rendering()

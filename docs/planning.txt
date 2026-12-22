@@ -1,0 +1,24 @@
+DONE:
+- Configure Raylib.
+- Show a Window.
+- Draw a sprite.
+- Code design principles.
+- Add physcis state for an object.
+- Move object each frame.
+- Reflect object position in the window.
+- Break out game simulation into its own module/source.
+- Create a physics component.
+- Create a physics system.
+- Create a 2D vector struct.
+- Suppor velocity and accelearation.
+
+
+TO DO:
+- Discuss some fighting game design.
+- Data structures / layouts.
+- Projectiles discussion.
+- Character state animation discussion.
+- Animation discussion.
+- Create function translate game world space to screen space.
+
+
