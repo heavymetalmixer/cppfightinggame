@@ -20,5 +20,5 @@ TO DO:
 - Character state animation discussion.
 - Animation discussion.
 - Create function translate game world space to screen space.
-
-
+- First pass implementation of character state machine.
+- Verify that transitions work.

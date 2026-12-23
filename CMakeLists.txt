@@ -38,7 +38,8 @@ option(ENABLE_TESTING "Enable testing builds" OFF)
 add_executable(${PROJECT_NAME}
     src/utils/math.c
     src/game_simulation.c
-    src/action_states/standing_state.c
+    src/action_states/state_machine.c
+    src/action_states/common_states.c
     src/CppFightingGame.c)
 
 set_target_properties(${PROJECT_NAME}

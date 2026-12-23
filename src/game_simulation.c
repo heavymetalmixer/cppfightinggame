@@ -11,8 +11,8 @@ static void game_state_physics_system(Game_State* const game_state)
         Physics_Component* const component = &game_state->physics_components[entity_index];
 
         // Move position based on the current velocity
-        component->position = int_vector2d_add(&component->position, &component->velocity);
-        component->velocity = int_vector2d_add(&component->velocity, &component->acceleration);
+        component->position = math_int_vector2d_add(&component->position, &component->velocity);
+        component->velocity = math_int_vector2d_add(&component->velocity, &component->acceleration);
 
         entity_index += 1;
     }

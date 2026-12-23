@@ -4,22 +4,14 @@
 #include "hdsa.h"
 #include "raylib.h"
 #include "game_simulation.h"
-#include "action_states/standing_state.h"
+#include "action_states/state_machine.h"
+#include "action_states/common_states.h"
 
-typedef struct Action_State_Funcs
-{
-    void (*on_start)(void);
-    void (*on_update)(void);
-    void (*on_end)(void);
-} Action_State_Funcs;
-
-void test_on_start(void)
-{
-    printf("Calling test_on_start()\n");
-}
 
 int main(void)
 {
+    test_register_a_combat_state();
+
     hdsa_Error error_struct;
     error_struct.code = HDSA_ERROR_SUCCESS;
 
@@ -37,9 +29,6 @@ int main(void)
     // Initialize our game object
     game_state.entity_count = DEFAULT_ENTITY_COUNT;
     game_state.physics_components[0].position = (Int_Vector2D) { .x = 400, .y = 200 };
-
-    Action_State_Funcs test_funcs = { .on_start = &test_on_start };
-    test_funcs.on_start();
 
     while (!WindowShouldClose())
     {
