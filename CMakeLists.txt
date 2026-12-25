@@ -67,12 +67,12 @@ if (${CMAKE_BUILD_TYPE} STREQUAL "Debug")
     )
 elseif (${CMAKE_BUILD_TYPE} STREQUAL "RelWithDebInfo")
     target_compile_options(${PROJECT_NAME} PRIVATE
-        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -Wall -O1 -g3 -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c${FG_C_STANDARD}>
+        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -Wall -O1 -g3 -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -pedantic-errors -Winline -std=c${FG_C_STANDARD}>
         $<$<COMPILE_LANGUAGE:CXX>:-ftime-report -fdiagnostics-color=always -m64 -Wall -O1 -g3 -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c++${FG_CXX_STANDARD}>
     )
 else ()
     target_compile_options(${PROJECT_NAME} PRIVATE
-        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -DHDSA_DISABLE_ASSERTS -O3 -g0 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c${FG_C_STANDARD}>
+        $<$<COMPILE_LANGUAGE:C>:-v -ftime-report -fdiagnostics-color=always -m64 -DHDSA_DISABLE_ASSERTS -O3 -g0 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -pedantic-errors -Winline -std=c${FG_C_STANDARD}>
         $<$<COMPILE_LANGUAGE:CXX>:-ftime-report -fdiagnostics-color=always -m64 -DHDSA_DISABLE_ASSERTS -O3 -g0 -Wall -Wextra -Wstrict-prototypes -Wconversion -Warith-conversion -Wsign-conversion -Wsign-compare -Wuninitialized -Wunused -Wunused-parameter -Wshadow -Wpedantic -Winline -std=c++${FG_CXX_STANDARD}>
     )
 endif()

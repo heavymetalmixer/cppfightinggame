@@ -11,6 +11,8 @@
 int main(void)
 {
     test_register_a_combat_state();
+    // test_running_a_state_update_on_a_state_machine_processor();
+    test_transitioning_the_state_machine_from_1_state_to_another();
 
     hdsa_Error error_struct;
     error_struct.code = HDSA_ERROR_SUCCESS;

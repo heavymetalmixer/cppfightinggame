@@ -11,14 +11,18 @@ DONE:
 - Create a physics system.
 - Create a 2D vector struct.
 - Suppor velocity and accelearation.
+- Start first pass implementation of character state machine.
+- Start verifying that transitions work.
+- Support state transitions in the state machine processor.
 
 
 TO DO:
+- Implement a state machine processor.
 - Discuss some fighting game design.
 - Data structures / layouts.
 - Projectiles discussion.
 - Character state animation discussion.
 - Animation discussion.
 - Create function translate game world space to screen space.
-- First pass implementation of character state machine.
-- Verify that transitions work.
+- Implement state transitions and test them.
+- Implement basic character states.
