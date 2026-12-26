@@ -14,15 +14,15 @@ DONE:
 - Start first pass implementation of character state machine.
 - Start verifying that transitions work.
 - Support state transitions in the state machine processor.
+- Add support for input commands.
+- Implement first pass at character controller states.
 
 
 TO DO:
-- Implement a state machine processor.
 - Discuss some fighting game design.
 - Data structures / layouts.
 - Projectiles discussion.
-- Character state animation discussion.
 - Animation discussion.
 - Create function translate game world space to screen space.
-- Implement state transitions and test them.
-- Implement basic character states.
+- Implement character states.
+- Implement a store of persistent const data for a character.

@@ -40,6 +40,7 @@ add_executable(${PROJECT_NAME}
     src/game_simulation.c
     src/action_states/state_machine.c
     src/action_states/common_states.c
+    src/input.c
     src/CppFightingGame.c)
 
 set_target_properties(${PROJECT_NAME}

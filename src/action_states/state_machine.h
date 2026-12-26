@@ -3,8 +3,10 @@
 
 #include <stdint.h>
 #include <stdbool.h>
-#include "asserts.h"
 
+#include "asserts.h"
+#include "../input.h"
+#include "../component.h"
 
 
 // Identifies common character states
@@ -22,6 +24,8 @@ typedef struct Combat_State_Context
 {
     bool transition;                // Indicates that a state transition has been triggered.
     Combat_State_ID next_state;     // Next state to transition to.
+    Input_Command input_command;
+    Physics_Component* physics_component;
 } Combat_State_Context;
 
 
@@ -30,9 +34,9 @@ typedef struct Combat_State_Callbacks Combat_State_Callbacks;
 // Provides an interface for combat states to respond for various events
 typedef struct Combat_State_Callbacks
 {
-    void (*on_start)(void* const state, Combat_State_Context* const context);         // Called when starting an action
-    void (*on_update)(void* const state, Combat_State_Context* const context);        // Called every frame
-    void (*on_end)(void* const state, Combat_State_Context* const context);           // Called when finishing an action
+    void (*on_start)(Combat_State_Context* const context);         // Called when starting an action
+    void (*on_update)(Combat_State_Context* const context);        // Called every frame
+    void (*on_end)(Combat_State_Context* const context);           // Called when finishing an action
 } Combat_State_Callbacks;
 
 void state_machine_on_start(void);
@@ -59,7 +63,7 @@ typedef struct Combat_State_Machine_Processor
     Combat_State_Context* context;
 } Combat_State_Machine_Processor;
 
-void state_machine_update_state_machine(Combat_State_Machine_Processor* const self, void* const state);
+void state_machine_update_state_machine(Combat_State_Machine_Processor* const self);
 
 
 void test_register_a_combat_state(void);

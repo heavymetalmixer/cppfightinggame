@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+
 #include "hdsa.h"
 #include "raylib.h"
 #include "game_simulation.h"
@@ -27,6 +28,7 @@ int main(void)
 
     //Our game state
     Game_State game_state = { 0 };
+    game_simulation_game_state_init(&game_state);
 
     // Initialize our game object
     game_state.entity_count = DEFAULT_ENTITY_COUNT;
@@ -34,64 +36,35 @@ int main(void)
 
     while (!WindowShouldClose())
     {
-        bool pressing_right = false;
-        bool pressing_left = false;
-        bool pressing_up = false;
-        bool pressing_down = false;
+        // Reset input to not held down before polling
+        input_reset(&game_state.input_components[0].input_command);
 
         // Movement for when the circle appears
         if (IsWindowFocused() && IsGamepadAvailable(0))
         {
-            if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_RIGHT))
-            {
-                pressing_right = true;
-            }
-
-            if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_LEFT))
-            {
-                pressing_left = true;
-            }
-
             if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_UP))
             {
-                pressing_up = true;
+                game_state.input_components[0].input_command.up = true;
             }
 
             if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_DOWN))
             {
-                pressing_down = true;
+                game_state.input_components[0].input_command.down = true;
+            }
+
+            if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_LEFT))
+            {
+                game_state.input_components[0].input_command.left = true;
+            }
+
+            if (IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_RIGHT))
+            {
+                game_state.input_components[0].input_command.right = true;
             }
         }
 
         // Game simulation
         {
-            // Update position of game object based on the player's input
-            {
-                Physics_Component* const entity = &game_state.physics_components[0];
-
-                if (pressing_right)
-                {
-                    entity->velocity.x = 1;
-                }
-                else if (pressing_left)
-                {
-                    entity->velocity.x = -1;
-                }
-                else if (pressing_up)
-                {
-                    entity->velocity.y = -1;
-                }
-                else if (pressing_down)
-                {
-                    entity->velocity.y = 1;
-                }
-                else
-                {
-                    entity->velocity.x = 0;
-                    entity->velocity.y = 0;
-                }
-            }
-
             game_simulation_update_game(&game_state);
         }
 

@@ -31,14 +31,14 @@ typedef struct Test_Context
     bool test_var;
 } Test_Context;
 
-void test_on_update(void* state, Combat_State_Context* const context)
+void test_on_update(Combat_State_Context* const context)
 {
     printf("Called from test_update()\n");
     // context-> = true;
 }
 
 
-void state_machine_update_state_machine(Combat_State_Machine_Processor* const self, void* const state)
+void state_machine_update_state_machine(Combat_State_Machine_Processor* const self)
 {
     Combat_State_Callbacks* state_callbacks = &self->registery.combat_states[self->current_state]; // previous called "state"
 
@@ -48,7 +48,7 @@ void state_machine_update_state_machine(Combat_State_Machine_Processor* const se
 
         if (state_callbacks->on_update)
         {
-            state_callbacks->on_update(state, context);
+            state_callbacks->on_update(context);
         }
         else
         {
@@ -62,7 +62,7 @@ void state_machine_update_state_machine(Combat_State_Machine_Processor* const se
             // Call the on_end() function on the previous state to do any cleanup required
             if (state_callbacks->on_end)
             {
-                state_callbacks->on_end(state, context);
+                state_callbacks->on_end(context);
             }
             else
             {
@@ -75,7 +75,7 @@ void state_machine_update_state_machine(Combat_State_Machine_Processor* const se
 
             if (next_state_callbacks->on_start)
             {
-                next_state_callbacks->on_start(state, context);
+                next_state_callbacks->on_start(context);
             }
             else
             {
@@ -109,7 +109,7 @@ void test_running_a_state_update_on_a_state_machine_processor(void)
     Combat_State_Callbacks test_state = { .on_update = &test_on_update };
 
     state_machine_register_common_state(&processor.registery, COMBAT_STATE_ID_STANDING, &test_state);
-    state_machine_update_state_machine(&processor, (void*)&context);
+    state_machine_update_state_machine(&processor);
 }
 
 
@@ -119,25 +119,21 @@ typedef struct Dummy
 } Dummy;
 
 // Test for transitioning from one common state to another
-void dummy_standing_on_update(void* const self, Combat_State_Context* const context)
+void dummy_standing_on_update(Combat_State_Context* const context)
 {
     printf("Called from dummy_standing_on_update()\n");
-    Dummy* d = (Dummy*)self;
-
     context->transition = true;
     context->next_state = COMBAT_STATE_ID_JUMP;
 }
 
-void dummy_standing_on_end(void* const self, Combat_State_Context* const context)
+void dummy_standing_on_end(Combat_State_Context* const context)
 {
     printf("Called from dummy_standing_on_end()\n");
-    Dummy* d = (Dummy*)self;
 }
 
-void dummy_jumping_on_start(void* const self, Combat_State_Context* const context)
+void dummy_jumping_on_start(Combat_State_Context* const context)
 {
     printf("Called from dummy_jumping_on_start()\n");
-    Dummy* d = (Dummy*)self;
 }
 
 
@@ -152,7 +148,7 @@ void test_transitioning_the_state_machine_from_1_state_to_another(void)
 
     state_machine_register_common_state(&processor.registery, COMBAT_STATE_ID_STANDING, &standing_callbacks);
     state_machine_register_common_state(&processor.registery, COMBAT_STATE_ID_JUMP, &jumping_callbacks);
-    state_machine_update_state_machine(&processor, (void*)&dummy);
+    state_machine_update_state_machine(&processor);
 
     HDSA_BASIC_ASSERT((!context.base.transition), "The state transition flag is still true after the transition is done.");
     HDSA_BASIC_ASSERT((processor.current_state == COMBAT_STATE_ID_JUMP), "The processor's current state isn't JUMP.");

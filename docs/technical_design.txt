@@ -8,3 +8,13 @@
 - Most actions will return to the "idle" state.
 - The idle states (standing, crouching, jumping) transition into attacks and other actions "commanded" by the player.
 
+*** Input Handling***
+- Player input is polled at the start of our game tick.
+- The change to input state needs to be stored somewhere.
+- We're gonna store input once per game update (frame). This will let us replay inputs to produce exactly the same results for testing/replays/network syncronization.
+- These store input "commands" willd drive character behavior.
+
+*** Character Controller ***
+- The character will be controlled by a state machine with unique states for each action.
+- State transitions will represent changes from one action to another.
+- Player control (player input) wil trigger state transitions to the desired action.
