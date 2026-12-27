@@ -26,3 +26,10 @@ TO DO:
 - Create function translate game world space to screen space.
 - Implement character states.
 - Implement a store of persistent const data for a character.
+- Implement a data store for character properties (attack properties, hitboxes, etc).
+- World to Screen space coordinate conversion.
+- Hitbox debug display.
+- Hitbox collision.
+- Implement more character states (Attack, Reaction, Jump).
+- Add a second character to test hits.
+- Support action states variables (action time, hitstop).

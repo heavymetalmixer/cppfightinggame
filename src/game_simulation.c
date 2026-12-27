@@ -71,7 +71,6 @@ void game_simulation_game_state_init(Game_State* const self)
 
     // Testing initializing with a single entity
     self->state_machine_components[0].state_machine.context = &self->state_machine_components[0].context;
-
     state_machine_register_common_state(&self->state_machine_components[0].state_machine.registery, COMBAT_STATE_ID_STANDING, &standing_callbacks);
     state_machine_register_common_state(&self->state_machine_components[0].state_machine.registery, COMBAT_STATE_ID_WALKING_FORWARD, &walking_forward_callbacks);
     // state_machine_update_state_machine(&self->state_machine_components[0].state_machine);

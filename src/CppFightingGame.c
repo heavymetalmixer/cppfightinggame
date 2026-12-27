@@ -4,6 +4,7 @@
 
 #include "hdsa.h"
 #include "raylib.h"
+#include "utils/math.h"
 #include "game_simulation.h"
 #include "action_states/state_machine.h"
 #include "action_states/common_states.h"
@@ -32,7 +33,7 @@ int main(void)
 
     // Initialize our game object
     game_state.entity_count = DEFAULT_ENTITY_COUNT;
-    game_state.physics_components[0].position = (Int_Vector2D) { .x = 400, .y = 200 };
+    game_state.physics_components[0].position = (Int_Vector2D) { .x = 400 * 1000, .y = 200 * 1000 };
 
     while (!WindowShouldClose())
     {
@@ -72,8 +73,11 @@ int main(void)
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
+        int32_t screen_x = math_world_to_screen(game_state.physics_components[0].position.x);
+        int32_t screen_y = math_world_to_screen(game_state.physics_components[0].position.y);
+
         // Reflect the position of the game object on the screen
-        DrawCircle(game_state.physics_components[0].position.x, game_state.physics_components[0].position.y, 50, MAROON);
+        DrawCircle(screen_x, screen_y, 50, MAROON);
         EndDrawing();
     }
 

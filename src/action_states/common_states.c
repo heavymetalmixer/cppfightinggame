@@ -55,7 +55,7 @@ void common_state_walking_forward_on_update(Combat_State_Context* const context)
     // Move the character right when the player presses the "right button" on the controller
     if (context->physics_component)
     {
-        context->physics_component->velocity.x = 2;
+        context->physics_component->velocity.x = 2000;
     }
 
     if (!context->input_command.right)
