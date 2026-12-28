@@ -5,6 +5,7 @@
 #include "hdsa.h"
 #include "raylib.h"
 #include "utils/math.h"
+#include "character_data.h"
 #include "game_simulation.h"
 #include "action_states/state_machine.h"
 #include "action_states/common_states.h"
@@ -12,15 +13,19 @@
 
 int main(void)
 {
-    test_register_a_combat_state();
+    // test_register_a_combat_state();
     // test_running_a_state_update_on_a_state_machine_processor();
-    test_transitioning_the_state_machine_from_1_state_to_another();
+    // test_transitioning_the_state_machine_from_1_state_to_another();
+    testing_resizable_array();
 
     hdsa_Error error_struct;
     error_struct.code = HDSA_ERROR_SUCCESS;
 
+    hdsa_Allocator_Result alloc_result;
+    alloc_result.error = &error_struct;
+
     hdsa_Allocator_Virtual vir;
-    hdsa_allocator_virtual_init_static(&vir, 1, 1, &error_struct);
+    hdsa_allocator_virtual_init_static(&vir, 1, 1, &alloc_result);
 
     const int32_t screen_width = 800;
     const int32_t screen_height = 450;

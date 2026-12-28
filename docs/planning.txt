@@ -16,6 +16,7 @@ DONE:
 - Support state transitions in the state machine processor.
 - Add support for input commands.
 - Implement first pass at character controller states.
+- World to Screen space coordinate conversion.
 
 
 TO DO:
@@ -27,7 +28,6 @@ TO DO:
 - Implement character states.
 - Implement a store of persistent const data for a character.
 - Implement a data store for character properties (attack properties, hitboxes, etc).
-- World to Screen space coordinate conversion.
 - Hitbox debug display.
 - Hitbox collision.
 - Implement more character states (Attack, Reaction, Jump).

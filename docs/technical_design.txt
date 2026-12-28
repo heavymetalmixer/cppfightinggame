@@ -18,3 +18,20 @@
 - The character will be controlled by a state machine with unique states for each action.
 - State transitions will represent changes from one action to another.
 - Player control (player input) wil trigger state transitions to the desired action.
+
+*** Character Data ***
+- Max health.
+- Walk speed.
+- Backup speed.
+- Jump velocity.
+- Jump gravity.
+
+*** Action Properties***
+- Hitboxes.
+- Duration of an action.
+- Looping / not looping.
+- Looping sections / animation sections.
+- Hit properties.
+- SFX.
+- Animation.
+- Transitions.
