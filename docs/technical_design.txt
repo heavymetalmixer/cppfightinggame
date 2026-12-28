@@ -35,3 +35,10 @@
 - SFX.
 - Animation.
 - Transitions.
+
+*** Hitboxes ***
+- Group hitboxes together.
+- The group exists for a set amount of time during an action.
+- Editable assets that can be referenced by action and a time within that action.
+- At edit time think about hitboxes as: Top, left, width, height. Might support more transformations in the editor.
+- Runtime data structure. For each hitbox 4 integers (top, left, bottom, right).

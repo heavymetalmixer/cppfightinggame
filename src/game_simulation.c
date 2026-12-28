@@ -1,6 +1,48 @@
 #include "game_simulation.h"
 
 
+void game_simulation_initialize_game_data(Game_Data* const game_data, hdsa_Allocator_Virtual* const allocator, hdsa_Error* const error_out)
+{
+    if (!hdsa_dynamic_array_init(&game_data->hitbox_group.hitboxes, allocator, 10, (ptrdiff_t)sizeof(Hitbox), (ptrdiff_t)_Alignof(Hitbox), error_out))
+    {
+        puts(error_out->description);
+        exit(1);
+    }
+
+    hdsa_Dynamic_Array_Result result;
+    result.error = error_out;
+
+    hdsa_dynamic_array_push(&game_data->hitbox_group.hitboxes, (void*)&((Hitbox){ .top = 200, .left = 300, .bottom = 0, .right = 600 }), &result);
+}
+
+// void testing_setting_up_game_data(void)
+// {
+//     Game_Data game_data = { 0 };
+
+//     hdsa_Error error_struct;
+//     error_struct.code = HDSA_ERROR_SUCCESS;
+
+//     hdsa_Allocator_Result alloc_result;
+//     alloc_result.error = &error_struct;
+
+//     hdsa_Dynamic_Array_Result dyn_result;
+//     dyn_result.error = &error_struct;
+
+//     hdsa_allocator_virtual_init_static(&game_data.allocator, 1, 1, &alloc_result);
+
+//     if (!hdsa_dynamic_array_init(&game_data.hitbox_group.hitboxes, &game_data.allocator, 1, (ptrdiff_t)sizeof(Hitbox), (ptrdiff_t)_Alignof(Hitbox), &error_struct))
+//     {
+//         puts(error_struct.description);
+//         exit(1);
+//     }
+
+//     hdsa_dynamic_array_push(&game_data.hitbox_group.hitboxes, (void*)&((Hitbox){ .top = 200, .left = -300, .bottom = 0, .right = 300 }), &dyn_result);
+
+//     Hitbox temp_hitbox = *(Hitbox*)(dyn_result.data);
+//     HDSA_BASIC_ASSERT((temp_hitbox.right == 300), "temp_hitbox's right isn't 300");
+// }
+
+
 // Handles moving all entities which have a physics component
 static void game_simulation_physics_system(Game_State* const game_state)
 {
@@ -56,16 +98,10 @@ const Combat_State_Callbacks walking_forward_callbacks =
 
 void game_simulation_game_state_init(Game_State* const self)
 {
-    // /**
-    //  * For now our only test state is a global constant. Gotta move this to
-    //  * somewhere where character specific data is stored.
-    //  */
-    // static const Combat_State_Callbacks standing_callbacks =
-    // {
-    //     .on_start = &common_state_standing_on_start,
-    //     .on_update =&common_state_standing_on_update,
-    //     .on_end = &common_state_standing_on_end
-    // };
+    // Game data initialization
+    hdsa_Error error_struct;
+    error_struct.code = HDSA_ERROR_SUCCESS;
+    game_simulation_initialize_game_data(&self->game_data, self->allocator, &error_struct);
 
     self->state_machine_components[0].context.physics_component = &self->physics_components[0];
 

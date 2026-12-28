@@ -17,8 +17,8 @@ typedef struct Hitbox
 {
     int32_t top;
     int32_t left;
-    int32_t width;
-    int32_t height;
+    int32_t bottom;
+    int32_t right;
 } Hitbox;
 
 

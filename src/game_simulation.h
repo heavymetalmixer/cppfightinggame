@@ -5,6 +5,7 @@
 
 #include "utils/math.h"
 #include "input.h"
+#include "character_data.h"
 #include "component.h"
 #include "action_states/state_machine.h"
 #include "action_states/common_states.h"
@@ -21,6 +22,16 @@ typedef struct Input_Component
 {
     Input_Command input_command;
 } Input_Component;
+
+
+typedef struct Game_Data
+{
+    Hitbox_Group hitbox_group;
+} Game_Data;
+
+void game_simulation_initialize_game_data(Game_Data* const game_data, hdsa_Allocator_Virtual* const allocator, hdsa_Error* const error_out);
+
+void testing_setting_up_game_data(void);
 
 
 typedef struct State_Machine_Component
@@ -40,10 +51,17 @@ typedef struct Game_State
     Physics_Component physics_components[PHYSICS_COMPONENT_AMOUNT];
     State_Machine_Component state_machine_components[10];
     Input_Component input_components[2];
+    hdsa_Allocator_Virtual* allocator;
+    Game_Data game_data;
 } Game_State;
+
+
+
 
 extern const Combat_State_Callbacks standing_callbacks;
 extern const Combat_State_Callbacks walking_forward_callbacks;
+
+
 
 void game_simulation_game_state_init(Game_State* const self);
 
