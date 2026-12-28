@@ -72,6 +72,88 @@ static void game_simulation_action_system(Game_State* const game_state)
     }
 }
 
+static bool game_simulation_do_hitboxes_overlap(const Hitbox* const a, const Hitbox* const b)
+{
+    const bool is_not_overlapping =
+    (
+        (a->left > b->right) ||
+        (b->left > a->right) ||
+        (a->bottom > b->top) ||
+        (b->bottom > a->top)
+    );
+
+    return !is_not_overlapping;
+}
+
+void testing_hitbox_overlapping(void)
+{
+    const Hitbox a = { .left = -100, .top = 200, .right = 300, .bottom = 0 };
+    const Hitbox b = { .left = 150, .top = 200, .right = 600, .bottom = 0 };
+
+    if (game_simulation_do_hitboxes_overlap(&a, &b))
+    {
+        printf("The hitboxes overlap!\n");
+    }
+    else
+    {
+        printf("The hitboxes DO NOT overlap.\n");
+    }
+}
+
+// Create a new hitbox translated by the offset provided
+static Hitbox game_simulation_translate_hitbox(const Hitbox* const hitbox, const Int_Vector2D* const offset)
+{
+    return (Hitbox)
+    {
+        .left =     (hitbox->left + offset->x),
+        .top =      (hitbox->top + offset->y),
+        .right =    (hitbox->right + offset->x),
+        .bottom =   (hitbox->bottom + offset->y)
+    };
+}
+
+static void game_simulation_collision_system(Game_State* const game_state)
+{
+    // Hitbox translated_box_a = game_simulation_translate_hitbox(&hitbox_a, &entity_a->position);
+    // Hitbox translated_box_b = game_simulation_translate_hitbox(&hitbox_b, &entity_b->position);
+    // bool hitboxes_overlap = game_simulation_do_hitboxes_overlap(&translated_box_a, &translated_box_b);
+    // Assign hit flags
+
+
+    /*
+    We have 2 characters: entity_a and entity_b. Check if entity_a's attack hitboxes
+    overlap with entity_b's vulnerable boxes.
+
+    for (all attacks in entity_a as hitbox_a)
+    {
+        for (all vulnerable boxes in entity_b as hitbox_b)
+        {
+            bool is_overlapping(Hitbox* a, Hitbox* b)
+            {
+                // [   B   ]      [   A   ]
+                if (a->left > b->right) { return false; }
+
+                // [   A   ]      [   B   ]
+                if (b->left > a->right) { return false; }
+
+                if (a->bottom > b->top) { return false; }
+                if (b->bottom > a->top) { return false; }
+
+                return true;
+            }
+
+            if (is_overlapping(hitbox_a, hitbox_b))
+            {
+                entity_a->did_hit_opponent = true;
+                entity_a->the_hit_opponent = entity_b;
+                entity_b->was_hit_by_opponent = true;
+                entity_b->hit_by = entity_a;
+            }
+        }
+    }
+    */
+}
+
 static void game_simulation_input_command_system(Game_State* const game_state)
 {
     game_state->state_machine_components[0].context.input_command = game_state->input_components[0].input_command;

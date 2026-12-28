@@ -33,3 +33,6 @@ TO DO:
 - Implement more character states (Attack, Reaction, Jump).
 - Add a second character to test hits.
 - Support action states variables (action time, hitstop).
+- Begin work on collision system.
+- Make new runtime structure for storing hitboxes for the collision system.
+- Implement a timeline data structure.

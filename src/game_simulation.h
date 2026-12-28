@@ -33,6 +33,8 @@ void game_simulation_initialize_game_data(Game_Data* const game_data, hdsa_Alloc
 
 void testing_setting_up_game_data(void);
 
+void testing_hitbox_overlapping(void);
+
 
 typedef struct State_Machine_Component
 {

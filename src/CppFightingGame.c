@@ -18,6 +18,7 @@ int main(void)
     // test_transitioning_the_state_machine_from_1_state_to_another();
     testing_resizable_array();
     // testing_setting_up_game_data();
+    testing_hitbox_overlapping();
 
     const int32_t screen_width = 800;
     const int32_t screen_height = 450;
