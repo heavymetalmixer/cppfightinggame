@@ -17,6 +17,8 @@ DONE:
 - Add support for input commands.
 - Implement first pass at character controller states.
 - World to Screen space coordinate conversion.
+- Free persistent memory store at the end of a game.
+- Implement an independent game loop function outside of main().
 
 
 TO DO:
@@ -35,4 +37,14 @@ TO DO:
 - Support action states variables (action time, hitstop).
 - Begin work on collision system.
 - Make new runtime structure for storing hitboxes for the collision system.
+- Create a collision event structure.
+- Run the hitbox data though the collision system.
+- Generate hit events when hitboxes overlap
+- Create test hitbox data to test the collision system.
+
+- Test hitbox collision hit event generation.
+- Create a bunch of hitbox data for our character.
+- Create a second character to test hit interactions.
+- Create an attack action.
+- Create a reaction action.
 - Implement a timeline data structure.

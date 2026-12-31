@@ -10,13 +10,6 @@
 #include "action_states/state_machine.h"
 #include "action_states/common_states.h"
 
-// typedef struct Physics_Component
-// {
-//     Int_Vector2D position;
-//     Int_Vector2D velocity;
-//     Int_Vector2D acceleration;
-// } Physics_Component;
-
 
 typedef struct Input_Component
 {
@@ -27,13 +20,12 @@ typedef struct Input_Component
 typedef struct Game_Data
 {
     Hitbox_Group hitbox_group;
+    Character_Properties character_properties[10];
 } Game_Data;
 
 void game_simulation_initialize_game_data(Game_Data* const game_data, hdsa_Allocator_Virtual* const allocator, hdsa_Error* const error_out);
 
-void testing_setting_up_game_data(void);
-
-void testing_hitbox_overlapping(void);
+// void testing_setting_up_game_data(void);
 
 
 typedef struct State_Machine_Component

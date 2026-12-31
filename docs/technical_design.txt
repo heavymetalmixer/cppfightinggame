@@ -19,6 +19,17 @@
 - State transitions will represent changes from one action to another.
 - Player control (player input) wil trigger state transitions to the desired action.
 
+*** Persistent Data Store ***
+- Unmutable data.
+- Initialized at the start of a match.
+- Won't be stored for rollbacks.
+- Won't be updated by the game simulation.
+- Can be modified by the editor.
+
+*** Allocators ***
+- Fixed size.
+- Arena.
+
 *** Character Data ***
 - Max health.
 - Walk speed.

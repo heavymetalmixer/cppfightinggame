@@ -7,11 +7,6 @@
 
 #include <dynamic_array.h>
 
-typedef struct Character_Properties
-{
-    int32_t max_health;
-} Character_Properties;
-
 
 typedef struct Hitbox
 {
@@ -19,21 +14,29 @@ typedef struct Hitbox
     int32_t left;
     int32_t bottom;
     int32_t right;
-} Hitbox;
+}   Hitbox;
 
 
 typedef struct Hitbox_Group
 {
     int32_t start_frame;
     int32_t duration;
-    hdsa_Dynamic_Array hitboxes; // Array of Hitbox structs
+    hdsa_Dynamic_Array hitboxes; // Dynamic array of Hitbox
 } Hitbox_Group;
 
 
 typedef struct Action_Properties
 {
     int32_t duration;
+    hdsa_Dynamic_Array hitbox_groups; // Dynamic array of Hitbox_Group
 } Action_Properties;
+
+
+typedef struct Character_Properties
+{
+    int32_t max_health;
+    hdsa_Dynamic_Array actions; // Dynamic array of Action_Properties
+} Character_Properties;
 
 
 void testing_resizable_array(void);
